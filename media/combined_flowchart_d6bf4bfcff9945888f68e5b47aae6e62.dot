@@ -1,0 +1,49 @@
+digraph CombinedFlow {
+	concentrate=false nodesep=0.25 rankdir=TB ranksep=0.6 splines=ortho
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowhead=vee fontname=Helvetica fontsize=9]
+	start_sample_e5f775 [label="Start sample()" fillcolor="#d0e8ff" shape=oval style=filled]
+	stmt_sample_2_9d1b14 [label="total = 0" fillcolor=white shape=box style="rounded,filled"]
+	start_sample_e5f775 -> stmt_sample_2_9d1b14
+	for_sample_3_b6a296 [label="For i in range(3)" fillcolor="#ecf9ff" shape=diamond style=filled]
+	stmt_sample_2_9d1b14 -> for_sample_3_b6a296
+	if_sample_4_2cc965 [label="If: i % 2 == 0" fillcolor="#fff2f0" shape=diamond style=filled]
+	for_sample_3_b6a296 -> if_sample_4_2cc965
+	stmt_sample_5_32ae2a [label="total Add= i" fillcolor=white shape=box style="rounded,filled"]
+	if_sample_4_2cc965 -> stmt_sample_5_32ae2a
+	stmt_sample_6_fe8010 [label="print('even', i)" fillcolor=white shape=box style="rounded,filled"]
+	stmt_sample_5_32ae2a -> stmt_sample_6_fe8010
+	if_sample_4_2cc965 -> stmt_sample_6_fe8010 [label=Yes arrowhead=vee]
+	stmt_sample_8_47a445 [label="print('odd', i)" fillcolor=white shape=box style="rounded,filled"]
+	if_sample_4_2cc965 -> stmt_sample_8_47a445
+	if_sample_4_2cc965 -> stmt_sample_8_47a445 [label=No arrowhead=vee]
+	join_sample_4_fa3d2e [label="(join)" shape=circle]
+	stmt_sample_6_fe8010 -> join_sample_4_fa3d2e
+	stmt_sample_8_47a445 -> join_sample_4_fa3d2e
+	for_sample_3_b6a296 -> join_sample_4_fa3d2e [label=Iter arrowhead=vee]
+	join_sample_4_fa3d2e -> for_sample_3_b6a296 [label=loop arrowhead=vee style=dashed]
+	stmt_sample_9_653947 [label="j = 0" fillcolor=white shape=box style="rounded,filled"]
+	for_sample_3_b6a296 -> stmt_sample_9_653947
+	while_sample_10_e89f51 [label="While: j < x" fillcolor="#fff7e6" shape=diamond style=filled]
+	stmt_sample_9_653947 -> while_sample_10_e89f51
+	if_sample_11_63f26b [label="If: j == 2" fillcolor="#fff2f0" shape=diamond style=filled]
+	while_sample_10_e89f51 -> if_sample_11_63f26b
+	other_sample_12_f9ab28 [label=break fillcolor=white shape=box style="rounded,filled"]
+	if_sample_11_63f26b -> other_sample_12_f9ab28
+	if_sample_11_63f26b -> other_sample_12_f9ab28 [label=Yes arrowhead=vee]
+	noop_iffalse_sample_11_d9b8b0 [label="(empty)" shape=note]
+	if_sample_11_63f26b -> noop_iffalse_sample_11_d9b8b0 [label=No]
+	join_sample_11_ec6287 [label="(join)" shape=circle]
+	other_sample_12_f9ab28 -> join_sample_11_ec6287
+	noop_iffalse_sample_11_d9b8b0 -> join_sample_11_ec6287
+	stmt_sample_13_467744 [label="total Add= j" fillcolor=white shape=box style="rounded,filled"]
+	join_sample_11_ec6287 -> stmt_sample_13_467744
+	stmt_sample_14_68dbc5 [label="j Add= 1" fillcolor=white shape=box style="rounded,filled"]
+	stmt_sample_13_467744 -> stmt_sample_14_68dbc5
+	while_sample_10_e89f51 -> stmt_sample_14_68dbc5 [label=Yes arrowhead=vee]
+	stmt_sample_14_68dbc5 -> while_sample_10_e89f51 [label=loop arrowhead=vee style=dashed]
+	return_sample_15_1f20cb [label="return total" fillcolor=white shape=box style="rounded,filled"]
+	while_sample_10_e89f51 -> return_sample_15_1f20cb
+	end_sample_af9d84 [label="End sample()" fillcolor="#d0e8ff" shape=oval style=filled]
+	return_sample_15_1f20cb -> end_sample_af9d84 [arrowhead=normal]
+}

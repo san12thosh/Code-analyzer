@@ -1,0 +1,72 @@
+digraph CombinedFlow {
+	concentrate=false nodesep=0.25 rankdir=TB ranksep=0.6 splines=ortho
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowhead=vee fontname=Helvetica fontsize=9]
+	start_isValid_f69e3c [label="Start isValid()" fillcolor="#d0e8ff" shape=oval style=filled]
+	return_isValid_13_ac8e89 [label="return 0 <= row < n and 0 <= col < n and (maze[row][col] == 1)" fillcolor=white shape=box style="rounded,filled"]
+	start_isValid_f69e3c -> return_isValid_13_ac8e89
+	end_isValid_f17ad2 [label="End isValid()" fillcolor="#d0e8ff" shape=oval style=filled]
+	return_isValid_13_ac8e89 -> end_isValid_f17ad2 [arrowhead=normal]
+	start_findPath_3f75a4 [label="Start findPath()" fillcolor="#d0e8ff" shape=oval style=filled]
+	if_findPath_17_de9885 [label="If: row == n - 1 and col == n - 1" fillcolor="#fff2f0" shape=diamond style=filled]
+	start_findPath_3f75a4 -> if_findPath_17_de9885
+	stmt_findPath_18_3ce273 [label="ans.append(currentPath)" fillcolor=white shape=box style="rounded,filled"]
+	if_findPath_17_de9885 -> stmt_findPath_18_3ce273
+	return_findPath_19_37fbe7 [label=return fillcolor=white shape=box style="rounded,filled"]
+	stmt_findPath_18_3ce273 -> return_findPath_19_37fbe7
+	if_findPath_17_de9885 -> return_findPath_19_37fbe7 [label=Yes arrowhead=vee]
+	noop_iffalse_findPath_17_c6e209 [label="(empty)" shape=note]
+	if_findPath_17_de9885 -> noop_iffalse_findPath_17_c6e209 [label=No]
+	join_findPath_17_3c0745 [label="(join)" shape=circle]
+	return_findPath_19_37fbe7 -> join_findPath_17_3c0745
+	noop_iffalse_findPath_17_c6e209 -> join_findPath_17_3c0745
+	stmt_findPath_22_bb8665 [label="maze[row][col] = 0" fillcolor=white shape=box style="rounded,filled"]
+	join_findPath_17_3c0745 -> stmt_findPath_22_bb8665
+	for_findPath_24_ede0bf [label="For i in range(4)" fillcolor="#ecf9ff" shape=diamond style=filled]
+	stmt_findPath_22_bb8665 -> for_findPath_24_ede0bf
+	stmt_findPath_27_8d0819 [label="nextRow = row + dr[i]" fillcolor=white shape=box style="rounded,filled"]
+	for_findPath_24_ede0bf -> stmt_findPath_27_8d0819
+	stmt_findPath_28_26722d [label="nextCol = col + dc[i]" fillcolor=white shape=box style="rounded,filled"]
+	stmt_findPath_27_8d0819 -> stmt_findPath_28_26722d
+	if_findPath_31_d77c66 [label="If: isValid(nextRow, nextCol, n, maze)" fillcolor="#fff2f0" shape=diamond style=filled]
+	stmt_findPath_28_26722d -> if_findPath_31_d77c66
+	stmt_findPath_32_62269e [label="currentPath Add= direction[i]" fillcolor=white shape=box style="rounded,filled"]
+	if_findPath_31_d77c66 -> stmt_findPath_32_62269e
+	stmt_findPath_35_ec09b1 [label="findPath(nextRow, nextCol, maze, n, ans, currentPath)" fillcolor=white shape=box style="rounded,filled"]
+	stmt_findPath_32_62269e -> stmt_findPath_35_ec09b1
+	stmt_findPath_38_47c95c [label="currentPath = currentPath[:-1]" fillcolor=white shape=box style="rounded,filled"]
+	stmt_findPath_35_ec09b1 -> stmt_findPath_38_47c95c
+	if_findPath_31_d77c66 -> stmt_findPath_38_47c95c [label=Yes arrowhead=vee]
+	noop_iffalse_findPath_31_da6b90 [label="(empty)" shape=note]
+	if_findPath_31_d77c66 -> noop_iffalse_findPath_31_da6b90 [label=No]
+	join_findPath_31_d13d06 [label="(join)" shape=circle]
+	stmt_findPath_38_47c95c -> join_findPath_31_d13d06
+	noop_iffalse_findPath_31_da6b90 -> join_findPath_31_d13d06
+	for_findPath_24_ede0bf -> join_findPath_31_d13d06 [label=Iter arrowhead=vee]
+	join_findPath_31_d13d06 -> for_findPath_24_ede0bf [label=loop arrowhead=vee style=dashed]
+	stmt_findPath_41_0f992f [label="maze[row][col] = 1" fillcolor=white shape=box style="rounded,filled"]
+	for_findPath_24_ede0bf -> stmt_findPath_41_0f992f
+	end_findPath_748211 [label="End findPath()" fillcolor="#d0e8ff" shape=oval style=filled]
+	stmt_findPath_41_0f992f -> end_findPath_748211 [arrowhead=normal]
+	start_ratInMaze_a2a252 [label="Start ratInMaze()" fillcolor="#d0e8ff" shape=oval style=filled]
+	stmt_ratInMaze_45_25d15d [label="result = []" fillcolor=white shape=box style="rounded,filled"]
+	start_ratInMaze_a2a252 -> stmt_ratInMaze_45_25d15d
+	stmt_ratInMaze_46_8d47c9 [label="n = len(maze)" fillcolor=white shape=box style="rounded,filled"]
+	stmt_ratInMaze_45_25d15d -> stmt_ratInMaze_46_8d47c9
+	stmt_ratInMaze_47_e1b93f [label="currentPath = ''" fillcolor=white shape=box style="rounded,filled"]
+	stmt_ratInMaze_46_8d47c9 -> stmt_ratInMaze_47_e1b93f
+	if_ratInMaze_49_232e33 [label="If: maze[0][0] != 0 and maze[n - 1][n - 1] != 0" fillcolor="#fff2f0" shape=diamond style=filled]
+	stmt_ratInMaze_47_e1b93f -> if_ratInMaze_49_232e33
+	stmt_ratInMaze_52_23ab9b [label="findPath(0, 0, maze, n, result, currentPath)" fillcolor=white shape=box style="rounded,filled"]
+	if_ratInMaze_49_232e33 -> stmt_ratInMaze_52_23ab9b
+	if_ratInMaze_49_232e33 -> stmt_ratInMaze_52_23ab9b [label=Yes arrowhead=vee]
+	noop_iffalse_ratInMaze_49_66e344 [label="(empty)" shape=note]
+	if_ratInMaze_49_232e33 -> noop_iffalse_ratInMaze_49_66e344 [label=No]
+	join_ratInMaze_49_0e2a4a [label="(join)" shape=circle]
+	stmt_ratInMaze_52_23ab9b -> join_ratInMaze_49_0e2a4a
+	noop_iffalse_ratInMaze_49_66e344 -> join_ratInMaze_49_0e2a4a
+	return_ratInMaze_54_ad3ec3 [label="return result" fillcolor=white shape=box style="rounded,filled"]
+	join_ratInMaze_49_0e2a4a -> return_ratInMaze_54_ad3ec3
+	end_ratInMaze_5be25e [label="End ratInMaze()" fillcolor="#d0e8ff" shape=oval style=filled]
+	return_ratInMaze_54_ad3ec3 -> end_ratInMaze_5be25e [arrowhead=normal]
+}

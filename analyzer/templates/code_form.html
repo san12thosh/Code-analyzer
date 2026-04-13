@@ -1,0 +1,201 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🐍 Python Code Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --bg:#f7f9fb;
+            --panel:#ffffff;
+            --accent:#0b6efd;
+            --muted:#6b7280;
+            --card-shadow:0 6px 18px rgba(15,23,42,0.06);
+            --mono:"Courier New", monospace;
+        }
+        body { font-family: Inter, Arial, sans-serif; margin:28px; background: var(--bg); color:#111827; }
+        h1{ margin:0 0 8px 0; font-size:1.6rem; }
+        p.lead { margin:0 0 18px 0; color: var(--muted); }
+        .layout { display: grid; grid-template-columns: 1fr 420px; gap: 20px; align-items: start; }
+        .card{ background: var(--panel); border-radius: 10px; padding: 16px; box-shadow: var(--card-shadow); }
+        textarea { width:100%; font-family: var(--mono); font-size: 13px; min-height: 320px; padding:12px; border:1px solid #d1d5db; border-radius:8px; background:#fff; box-sizing:border-box; resize: vertical; }
+        button { margin-top:10px; padding:10px 16px; font-size:14px; border:none; border-radius:8px; background: var(--accent); color:white; cursor:pointer; transition: all 0.2s ease; }
+        button:hover { filter: brightness(.95); }
+        .btn-report { background-color: #198754; }
+        .btn-report:hover { background-color: #157347; }
+        .result-list { margin:8px 0 0 0; padding:0; list-style:none; }
+        .result-list li { padding:6px 0; border-bottom:1px dashed rgba(0,0,0,0.04); color:#0f172a; }
+        .muted { color: var(--muted); font-size: 0.95rem; }
+        img.flow { margin-top:12px; width:100%; height:auto; border-radius:8px; border:1px solid #e6eefc; }
+        pre.code-block { background:#0b1220; color:#e6eefc; padding:10px; border-radius:8px; overflow:auto; font-family: var(--mono); font-size:13px; max-height:220px; }
+        .error-box { border-left:4px solid #ef4444; background:#fff7f7; padding:10px; border-radius:6px; margin-top:12px; }
+        .info-box { border-left:4px solid #3b82f6; background:#f0f7ff; padding:10px; border-radius:6px; }
+        .profiling-box { border-left:4px solid #10b981; background:#f0fff4; padding:10px; border-radius:6px; margin-top:12px; }
+        a.link { color: var(--accent); text-decoration:none; }
+        .small { font-size:0.9rem; color: var(--muted); }
+        @media (max-width:940px) { .layout { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <h1>Python Code Analyzer</h1>
+    <p class="lead">Paste Python code below, click <strong>Run Analysis</strong>. Runtime errors and logical warnings are shown if present; flowchart and reports are generated only if code runs successfully.</p>
+
+    <div class="layout">
+        <div class="card">
+            <form method="POST" novalidate>
+                {% csrf_token %}
+                <label for="code" class="small">Your Python code</label>
+                <textarea id="code" name="code" rows="20">{{ code }}</textarea>
+                <div style="display:flex; gap:12px; align-items:center; margin-top:12px;">
+                    <button type="submit">Run Analysis</button>
+                    <div class="small muted">Tip: Use Python 3.9+ for ast.unparse</div>
+                </div>
+            </form>
+
+            {% if output %}
+                <div style="margin-top:16px;">
+
+                    {% if output.error %}
+                        <div class="card error-box">
+                            <h3 style="margin:0;color:#b91c1c">⚠️ Runtime Error</h3>
+                            <pre style="white-space:pre-wrap; margin-top:8px;">{{ output.error }}</pre>
+                        </div>
+                    {% endif %}
+
+                    {% if output.execution_output %}
+                        <div class="card info-box">
+                            <h3 style="margin:0;color:#0c4a6e">🖥 Runtime Output</h3>
+                            <pre style="white-space:pre-wrap; margin-top:8px;">{{ output.execution_output }}</pre>
+                        </div>
+                    {% endif %}
+
+                    {% if output.time_taken or output.memory_peak_kb %}
+                        <div class="card profiling-box">
+                            <h3 style="margin:0;color:#047857">📊 Profiling</h3>
+                            <ul style="margin-top:8px; padding-left:20px;">
+                                {% if output.time_taken %}<li>Execution Time: {{ output.time_taken|floatformat:4 }} sec</li>{% endif %}
+                                {% if output.memory_current_kb %}<li>Current Memory Usage: {{ output.memory_current_kb|floatformat:2 }} KB</li>{% endif %}
+                                {% if output.memory_peak_kb %}<li>Peak Memory Usage: {{ output.memory_peak_kb|floatformat:2 }} KB</li>{% endif %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    {% if output.logical_issues %}
+                        <div class="card error-box">
+                            <h3 style="margin:0;color:#b45309">⚠️ Logical Warnings</h3>
+                            <ul style="margin-top:8px;">
+                                {% for issue in output.logical_issues %}
+                                    <li>{{ issue }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                    <div class="card" style="margin-top:10px;">
+                        <h3 style="margin:0 0 8px 0;">📌 Summary</h3>
+                        <div class="muted small">Quick overview of functions, loops, conditionals, and calls</div>
+                        <div style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap;">
+                            <div style="flex:1 1 180px;">
+                                <strong>Functions</strong>
+                                <ul class="result-list">
+                                    {% if output.functions %}{% for f in output.functions %}<li>{{ f }}</li>{% endfor %}{% else %}<li class="muted">No functions detected</li>{% endif %}
+                                </ul>
+                            </div>
+                            <div style="flex:1 1 160px;">
+                                <strong>Loops</strong>
+                                <ul class="result-list">
+                                    {% if output.loops %}{% for l in output.loops %}<li>{{ l }}</li>{% endfor %}{% else %}<li class="muted">No loops detected</li>{% endif %}
+                                </ul>
+                            </div>
+                            <div style="flex:1 1 160px;">
+                                <strong>Conditionals</strong>
+                                <ul class="result-list">
+                                    {% if output.conditionals %}{% for c in output.conditionals %}<li>{{ c }}</li>{% endfor %}{% else %}<li class="muted">No conditionals detected</li>{% endif %}
+                                </ul>
+                            </div>
+                            <div style="flex:1 1 160px;">
+                                <strong>Calls</strong>
+                                <ul class="result-list">
+                                    {% if output.calls %}{% for call in output.calls %}<li>{{ call }}()</li>{% endfor %}{% else %}<li class="muted">No direct calls detected</li>{% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if output.combined_flowchart %}
+                        <hr style="margin:14px 0; border:none; height:1px; background:#eef2ff;">
+                        <div>
+                            <h3 style="margin:0 0 6px 0;">📈 Detailed Flowchart</h3>
+                            <div class="small muted">Edges labeled: Yes / No / Iter / Done / loop. Click to open.</div>
+                            <a href="{{ output.combined_flowchart }}" target="_blank" rel="noopener noreferrer">
+                                <img src="{{ output.combined_flowchart }}" alt="Flowchart" class="flow">
+                            </a>
+                            <div style="margin-top:8px;">
+                                <a href="{{ output.combined_flowchart }}" target="_blank" class="small">Open image (new tab)</a>
+                                {% if output.dot_url %}
+                                    &nbsp;·&nbsp;
+                                    <a href="{{ output.dot_url }}" target="_blank" class="small">Open DOT (debug)</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% elif output.render_error %}
+                        <div class="card error-box">
+                            <h3 style="margin:0;color:#ef4444">⚠️ Flowchart Generation Failed</h3>
+                            <pre style="white-space:pre-wrap; margin-top:8px;">{{ output.render_error }}</pre>
+                        </div>
+                    {% endif %}
+
+                    <!-- ✅ Report Generation Section -->
+                    <div class="card" style="margin-top:20px; border-left:4px solid #198754; background:#f6fff8;">
+                        <h3 style="margin:0 0 10px 0; color:#14532d;">📄 Report Generation</h3>
+                        <p class="small muted">Download a detailed PDF report including execution output, profiling metrics, flowchart, and summary.</p>
+                        <form method="POST" action="{% url 'generate_report' %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="code" value="{{ code }}">
+                            <button type="submit" class="btn-report">📥 Generate Report (PDF)</button>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <aside>
+            <div class="card">
+                <h3 style="margin:0 0 8px 0;">Code Preview</h3>
+                <pre class="code-block">{{ code|default:"(no code yet)" }}</pre>
+            </div>
+
+            <div class="card" style="margin-top:12px;">
+                <h3 style="margin:0 0 8px 0;">Raw Analysis</h3>
+                <div class="small muted">Debug-friendly view of analyzer output</div>
+                {% if output %}
+                    <pre style="white-space:pre-wrap; margin-top:8px;">
+Functions: {{ output.functions|default:"[]" }}
+Loops: {{ output.loops|default:"[]" }}
+Conditionals: {{ output.conditionals|default:"[]" }}
+Calls: {{ output.calls|default:"[]" }}
+Logical Issues: {{ output.logical_issues|default:"[]" }}
+Execution Output: {{ output.execution_output|default:"" }}
+Time Taken: {{ output.time_taken|default:"" }}
+Memory Peak: {{ output.memory_peak_kb|default:"" }}
+Memory Current: {{ output.memory_current_kb|default:"" }}
+                    </pre>
+                {% else %}
+                    <div style="margin-top:8px;" class="muted">No analysis available.</div>
+                {% endif %}
+            </div>
+
+            <div class="card small muted" style="margin-top:12px;">
+                <strong>Notes:</strong>
+                <ul>
+                    <li>Graphviz (`dot`) must be installed for flowchart generation.</li>
+                    <li>Logical warnings are heuristic (not 100% exhaustive).</li>
+                    <li>Large images open better in a new tab.</li>
+                    <li>Reports are generated using <code>reportlab</code> backend.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>

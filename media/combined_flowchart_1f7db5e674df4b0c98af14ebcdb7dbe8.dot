@@ -1,0 +1,129 @@
+digraph CombinedFlow {
+	concentrate=false nodesep=0.25 rankdir=TB ranksep=0.6 splines=ortho
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowhead=vee fontname=Helvetica fontsize=9]
+	start_printSolution_b8d0e6 [label="Start printSolution()" fillcolor="#d0e8ff" shape=oval style=filled]
+	for_printSolution_8_ef942c [label="For i in range(N)" fillcolor="#ecf9ff" shape=diamond style=filled]
+	start_printSolution_b8d0e6 -> for_printSolution_8_ef942c
+	for_printSolution_9_07803f [label="For j in range(N)" fillcolor="#ecf9ff" shape=diamond style=filled]
+	for_printSolution_8_ef942c -> for_printSolution_9_07803f
+	stmt_printSolution_10_aa0d10 [label="print(board[i][j], end=' ')" fillcolor=white shape=box style="rounded,filled"]
+	for_printSolution_9_07803f -> stmt_printSolution_10_aa0d10
+	for_printSolution_9_07803f -> stmt_printSolution_10_aa0d10 [label=Iter arrowhead=vee]
+	stmt_printSolution_10_aa0d10 -> for_printSolution_9_07803f [label=loop arrowhead=vee style=dashed]
+	stmt_printSolution_11_827b60 [label="print()" fillcolor=white shape=box style="rounded,filled"]
+	for_printSolution_9_07803f -> stmt_printSolution_11_827b60
+	for_printSolution_8_ef942c -> stmt_printSolution_11_827b60 [label=Iter arrowhead=vee]
+	stmt_printSolution_11_827b60 -> for_printSolution_8_ef942c [label=loop arrowhead=vee style=dashed]
+	end_printSolution_758969 [label="End printSolution()" fillcolor="#d0e8ff" shape=oval style=filled]
+	for_printSolution_8_ef942c -> end_printSolution_758969 [arrowhead=normal]
+	start_isSafe_a6c36a [label="Start isSafe()" fillcolor="#d0e8ff" shape=oval style=filled]
+	for_isSafe_23_4e132e [label="For i in range(col)" fillcolor="#ecf9ff" shape=diamond style=filled]
+	start_isSafe_a6c36a -> for_isSafe_23_4e132e
+	if_isSafe_24_bcb8b1 [label="If: board[row][i] == 1" fillcolor="#fff2f0" shape=diamond style=filled]
+	for_isSafe_23_4e132e -> if_isSafe_24_bcb8b1
+	return_isSafe_25_8e57af [label="return False" fillcolor=white shape=box style="rounded,filled"]
+	if_isSafe_24_bcb8b1 -> return_isSafe_25_8e57af
+	if_isSafe_24_bcb8b1 -> return_isSafe_25_8e57af [label=Yes arrowhead=vee]
+	noop_iffalse_isSafe_24_f41803 [label="(empty)" shape=note]
+	if_isSafe_24_bcb8b1 -> noop_iffalse_isSafe_24_f41803 [label=No]
+	join_isSafe_24_b6ec85 [label="(join)" shape=circle]
+	return_isSafe_25_8e57af -> join_isSafe_24_b6ec85
+	noop_iffalse_isSafe_24_f41803 -> join_isSafe_24_b6ec85
+	for_isSafe_23_4e132e -> join_isSafe_24_b6ec85 [label=Iter arrowhead=vee]
+	join_isSafe_24_b6ec85 -> for_isSafe_23_4e132e [label=loop arrowhead=vee style=dashed]
+	for_isSafe_28_27fa44 [label="For (i, j) in zip(range(row, -1, -1), range(col, -1, -1))" fillcolor="#ecf9ff" shape=diamond style=filled]
+	for_isSafe_23_4e132e -> for_isSafe_28_27fa44
+	if_isSafe_29_596720 [label="If: board[i][j] == 1" fillcolor="#fff2f0" shape=diamond style=filled]
+	for_isSafe_28_27fa44 -> if_isSafe_29_596720
+	return_isSafe_30_ae209f [label="return False" fillcolor=white shape=box style="rounded,filled"]
+	if_isSafe_29_596720 -> return_isSafe_30_ae209f
+	if_isSafe_29_596720 -> return_isSafe_30_ae209f [label=Yes arrowhead=vee]
+	noop_iffalse_isSafe_29_1f63d1 [label="(empty)" shape=note]
+	if_isSafe_29_596720 -> noop_iffalse_isSafe_29_1f63d1 [label=No]
+	join_isSafe_29_cef887 [label="(join)" shape=circle]
+	return_isSafe_30_ae209f -> join_isSafe_29_cef887
+	noop_iffalse_isSafe_29_1f63d1 -> join_isSafe_29_cef887
+	for_isSafe_28_27fa44 -> join_isSafe_29_cef887 [label=Iter arrowhead=vee]
+	join_isSafe_29_cef887 -> for_isSafe_28_27fa44 [label=loop arrowhead=vee style=dashed]
+	for_isSafe_33_0cb30b [label="For (i, j) in zip(range(row, N, 1), range(col, -1, -1))" fillcolor="#ecf9ff" shape=diamond style=filled]
+	for_isSafe_28_27fa44 -> for_isSafe_33_0cb30b
+	if_isSafe_34_7f5b3e [label="If: board[i][j] == 1" fillcolor="#fff2f0" shape=diamond style=filled]
+	for_isSafe_33_0cb30b -> if_isSafe_34_7f5b3e
+	return_isSafe_35_6cd720 [label="return False" fillcolor=white shape=box style="rounded,filled"]
+	if_isSafe_34_7f5b3e -> return_isSafe_35_6cd720
+	if_isSafe_34_7f5b3e -> return_isSafe_35_6cd720 [label=Yes arrowhead=vee]
+	noop_iffalse_isSafe_34_208bde [label="(empty)" shape=note]
+	if_isSafe_34_7f5b3e -> noop_iffalse_isSafe_34_208bde [label=No]
+	join_isSafe_34_17785e [label="(join)" shape=circle]
+	return_isSafe_35_6cd720 -> join_isSafe_34_17785e
+	noop_iffalse_isSafe_34_208bde -> join_isSafe_34_17785e
+	for_isSafe_33_0cb30b -> join_isSafe_34_17785e [label=Iter arrowhead=vee]
+	join_isSafe_34_17785e -> for_isSafe_33_0cb30b [label=loop arrowhead=vee style=dashed]
+	return_isSafe_37_e0aca8 [label="return True" fillcolor=white shape=box style="rounded,filled"]
+	for_isSafe_33_0cb30b -> return_isSafe_37_e0aca8
+	end_isSafe_5bb797 [label="End isSafe()" fillcolor="#d0e8ff" shape=oval style=filled]
+	return_isSafe_37_e0aca8 -> end_isSafe_5bb797 [arrowhead=normal]
+	start_solveNQUtil_1ef6d8 [label="Start solveNQUtil()" fillcolor="#d0e8ff" shape=oval style=filled]
+	if_solveNQUtil_42_e650e8 [label="If: col >= N" fillcolor="#fff2f0" shape=diamond style=filled]
+	start_solveNQUtil_1ef6d8 -> if_solveNQUtil_42_e650e8
+	return_solveNQUtil_43_749c0f [label="return True" fillcolor=white shape=box style="rounded,filled"]
+	if_solveNQUtil_42_e650e8 -> return_solveNQUtil_43_749c0f
+	if_solveNQUtil_42_e650e8 -> return_solveNQUtil_43_749c0f [label=Yes arrowhead=vee]
+	noop_iffalse_solveNQUtil_42_ca82cb [label="(empty)" shape=note]
+	if_solveNQUtil_42_e650e8 -> noop_iffalse_solveNQUtil_42_ca82cb [label=No]
+	join_solveNQUtil_42_e84692 [label="(join)" shape=circle]
+	return_solveNQUtil_43_749c0f -> join_solveNQUtil_42_e84692
+	noop_iffalse_solveNQUtil_42_ca82cb -> join_solveNQUtil_42_e84692
+	for_solveNQUtil_47_3854a4 [label="For i in range(N)" fillcolor="#ecf9ff" shape=diamond style=filled]
+	join_solveNQUtil_42_e84692 -> for_solveNQUtil_47_3854a4
+	if_solveNQUtil_49_192ec3 [label="If: isSafe(board, i, col)" fillcolor="#fff2f0" shape=diamond style=filled]
+	for_solveNQUtil_47_3854a4 -> if_solveNQUtil_49_192ec3
+	stmt_solveNQUtil_51_acfd66 [label="board[i][col] = 1" fillcolor=white shape=box style="rounded,filled"]
+	if_solveNQUtil_49_192ec3 -> stmt_solveNQUtil_51_acfd66
+	if_solveNQUtil_54_4cd81a [label="If: solveNQUtil(board, col + 1) == True" fillcolor="#fff2f0" shape=diamond style=filled]
+	stmt_solveNQUtil_51_acfd66 -> if_solveNQUtil_54_4cd81a
+	return_solveNQUtil_55_d6e294 [label="return True" fillcolor=white shape=box style="rounded,filled"]
+	if_solveNQUtil_54_4cd81a -> return_solveNQUtil_55_d6e294
+	if_solveNQUtil_54_4cd81a -> return_solveNQUtil_55_d6e294 [label=Yes arrowhead=vee]
+	noop_iffalse_solveNQUtil_54_2aff0a [label="(empty)" shape=note]
+	if_solveNQUtil_54_4cd81a -> noop_iffalse_solveNQUtil_54_2aff0a [label=No]
+	join_solveNQUtil_54_cb42e9 [label="(join)" shape=circle]
+	return_solveNQUtil_55_d6e294 -> join_solveNQUtil_54_cb42e9
+	noop_iffalse_solveNQUtil_54_2aff0a -> join_solveNQUtil_54_cb42e9
+	stmt_solveNQUtil_60_049d9c [label="board[i][col] = 0" fillcolor=white shape=box style="rounded,filled"]
+	join_solveNQUtil_54_cb42e9 -> stmt_solveNQUtil_60_049d9c
+	if_solveNQUtil_49_192ec3 -> stmt_solveNQUtil_60_049d9c [label=Yes arrowhead=vee]
+	noop_iffalse_solveNQUtil_49_a0a611 [label="(empty)" shape=note]
+	if_solveNQUtil_49_192ec3 -> noop_iffalse_solveNQUtil_49_a0a611 [label=No]
+	join_solveNQUtil_49_48fb24 [label="(join)" shape=circle]
+	stmt_solveNQUtil_60_049d9c -> join_solveNQUtil_49_48fb24
+	noop_iffalse_solveNQUtil_49_a0a611 -> join_solveNQUtil_49_48fb24
+	for_solveNQUtil_47_3854a4 -> join_solveNQUtil_49_48fb24 [label=Iter arrowhead=vee]
+	join_solveNQUtil_49_48fb24 -> for_solveNQUtil_47_3854a4 [label=loop arrowhead=vee style=dashed]
+	return_solveNQUtil_64_84ec85 [label="return False" fillcolor=white shape=box style="rounded,filled"]
+	for_solveNQUtil_47_3854a4 -> return_solveNQUtil_64_84ec85
+	end_solveNQUtil_8a5310 [label="End solveNQUtil()" fillcolor="#d0e8ff" shape=oval style=filled]
+	return_solveNQUtil_64_84ec85 -> end_solveNQUtil_8a5310 [arrowhead=normal]
+	start_solveNQ_0f261e [label="Start solveNQ()" fillcolor="#d0e8ff" shape=oval style=filled]
+	stmt_solveNQ_75_ab1697 [label="board = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]" fillcolor=white shape=box style="rounded,filled"]
+	start_solveNQ_0f261e -> stmt_solveNQ_75_ab1697
+	if_solveNQ_81_34d400 [label="If: solveNQUtil(board, 0) == False" fillcolor="#fff2f0" shape=diamond style=filled]
+	stmt_solveNQ_75_ab1697 -> if_solveNQ_81_34d400
+	stmt_solveNQ_82_9b0c8b [label="print('Solution does not exist')" fillcolor=white shape=box style="rounded,filled"]
+	if_solveNQ_81_34d400 -> stmt_solveNQ_82_9b0c8b
+	return_solveNQ_83_43d519 [label="return False" fillcolor=white shape=box style="rounded,filled"]
+	stmt_solveNQ_82_9b0c8b -> return_solveNQ_83_43d519
+	if_solveNQ_81_34d400 -> return_solveNQ_83_43d519 [label=Yes arrowhead=vee]
+	noop_iffalse_solveNQ_81_b3403c [label="(empty)" shape=note]
+	if_solveNQ_81_34d400 -> noop_iffalse_solveNQ_81_b3403c [label=No]
+	join_solveNQ_81_f0b8a4 [label="(join)" shape=circle]
+	return_solveNQ_83_43d519 -> join_solveNQ_81_f0b8a4
+	noop_iffalse_solveNQ_81_b3403c -> join_solveNQ_81_f0b8a4
+	stmt_solveNQ_85_ddbdad [label="printSolution(board)" fillcolor=white shape=box style="rounded,filled"]
+	join_solveNQ_81_f0b8a4 -> stmt_solveNQ_85_ddbdad
+	return_solveNQ_86_1dc181 [label="return True" fillcolor=white shape=box style="rounded,filled"]
+	stmt_solveNQ_85_ddbdad -> return_solveNQ_86_1dc181
+	end_solveNQ_db6e54 [label="End solveNQ()" fillcolor="#d0e8ff" shape=oval style=filled]
+	return_solveNQ_86_1dc181 -> end_solveNQ_db6e54 [arrowhead=normal]
+}

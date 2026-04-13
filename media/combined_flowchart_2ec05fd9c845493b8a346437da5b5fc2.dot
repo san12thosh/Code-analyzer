@@ -1,0 +1,33 @@
+digraph CombinedFlow {
+	concentrate=false nodesep=0.25 rankdir=TB ranksep=0.6 splines=ortho
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowhead=vee fontname=Helvetica fontsize=9]
+	start_main_3e7308 [label="Start main()" fillcolor="#d0e8ff" shape=oval style=filled]
+	stmt_main_53_960844 [label="n = 4" fillcolor=white shape=box style="rounded,filled"]
+	start_main_3e7308 -> stmt_main_53_960844
+	stmt_main_55_2b6726 [label="m = [[1, 0, 0, 0], [1, 1, 0, 1], [1, 1, 0, 0], [0, 1, 1, 1]]" fillcolor=white shape=box style="rounded,filled"]
+	stmt_main_53_960844 -> stmt_main_55_2b6726
+	stmt_main_62_75697f [label="obj = Solution()" fillcolor=white shape=box style="rounded,filled"]
+	stmt_main_55_2b6726 -> stmt_main_62_75697f
+	stmt_main_63_655129 [label="result = obj.find_path(m, n)" fillcolor=white shape=box style="rounded,filled"]
+	stmt_main_62_75697f -> stmt_main_63_655129
+	if_main_65_ceab93 [label="If: not result" fillcolor="#fff2f0" shape=diamond style=filled]
+	stmt_main_63_655129 -> if_main_65_ceab93
+	stmt_main_66_0eb1b6 [label="print(-1)" fillcolor=white shape=box style="rounded,filled"]
+	if_main_65_ceab93 -> stmt_main_66_0eb1b6
+	if_main_65_ceab93 -> stmt_main_66_0eb1b6 [label=Yes arrowhead=vee]
+	for_main_68_0d9c04 [label="For path in result" fillcolor="#ecf9ff" shape=diamond style=filled]
+	if_main_65_ceab93 -> for_main_68_0d9c04
+	stmt_main_69_1ae5b7 [label="print(path, end=' ')" fillcolor=white shape=box style="rounded,filled"]
+	for_main_68_0d9c04 -> stmt_main_69_1ae5b7
+	for_main_68_0d9c04 -> stmt_main_69_1ae5b7 [label=Iter arrowhead=vee]
+	stmt_main_69_1ae5b7 -> for_main_68_0d9c04 [label=loop arrowhead=vee style=dashed]
+	stmt_main_70_fbbe35 [label="print()" fillcolor=white shape=box style="rounded,filled"]
+	for_main_68_0d9c04 -> stmt_main_70_fbbe35
+	if_main_65_ceab93 -> stmt_main_70_fbbe35 [label=No arrowhead=vee]
+	join_main_65_6b366d [label="(join)" shape=circle]
+	stmt_main_66_0eb1b6 -> join_main_65_6b366d
+	stmt_main_70_fbbe35 -> join_main_65_6b366d
+	end_main_1bf48c [label="End main()" fillcolor="#d0e8ff" shape=oval style=filled]
+	join_main_65_6b366d -> end_main_1bf48c [arrowhead=normal]
+}

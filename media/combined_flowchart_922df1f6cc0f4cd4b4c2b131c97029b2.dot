@@ -1,0 +1,9 @@
+digraph CombinedFlow {
+	rankdir=TB
+	splines=ortho
+	nodesep=0.25
+	ranksep=0.6
+	concentrate=false
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowhead=vee fontname=Helvetica fontsize=9]
+}

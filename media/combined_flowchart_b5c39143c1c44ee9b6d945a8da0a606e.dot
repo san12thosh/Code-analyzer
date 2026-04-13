@@ -1,0 +1,34 @@
+digraph CombinedFlow {
+	concentrate=false nodesep=0.25 rankdir=TB ranksep=0.6 splines=ortho
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowhead=vee fontname=Helvetica fontsize=9]
+	start_insertionSortRecursive_ed2cbe [label="Start insertionSortRecursive()" fillcolor="#d0e8ff" shape=oval style=filled]
+	if_insertionSortRecursive_6_3155bb [label="If: n <= 1" fillcolor="#fff2f0" shape=diamond style=filled]
+	start_insertionSortRecursive_ed2cbe -> if_insertionSortRecursive_6_3155bb
+	return_insertionSortRecursive_7_187be7 [label=return fillcolor=white shape=box style="rounded,filled"]
+	if_insertionSortRecursive_6_3155bb -> return_insertionSortRecursive_7_187be7
+	if_insertionSortRecursive_6_3155bb -> return_insertionSortRecursive_7_187be7 [label=Yes arrowhead=vee]
+	noop_iffalse_insertionSortRecursive_6_572b81 [label="(empty)" shape=note]
+	if_insertionSortRecursive_6_3155bb -> noop_iffalse_insertionSortRecursive_6_572b81 [label=No]
+	join_insertionSortRecursive_6_bb32b6 [label="(join)" shape=circle]
+	return_insertionSortRecursive_7_187be7 -> join_insertionSortRecursive_6_bb32b6
+	noop_iffalse_insertionSortRecursive_6_572b81 -> join_insertionSortRecursive_6_bb32b6
+	stmt_insertionSortRecursive_10_cdc1d2 [label="insertionSortRecursive(arr, n - 1)" fillcolor=white shape=box style="rounded,filled"]
+	join_insertionSortRecursive_6_bb32b6 -> stmt_insertionSortRecursive_10_cdc1d2
+	stmt_insertionSortRecursive_13_b8a41f [label="last = arr[n - 1]" fillcolor=white shape=box style="rounded,filled"]
+	stmt_insertionSortRecursive_10_cdc1d2 -> stmt_insertionSortRecursive_13_b8a41f
+	stmt_insertionSortRecursive_14_e0549c [label="j = n - 2" fillcolor=white shape=box style="rounded,filled"]
+	stmt_insertionSortRecursive_13_b8a41f -> stmt_insertionSortRecursive_14_e0549c
+	while_insertionSortRecursive_19_fa8b08 [label="While: j >= 0 and arr[j] > last" fillcolor="#fff7e6" shape=diamond style=filled]
+	stmt_insertionSortRecursive_14_e0549c -> while_insertionSortRecursive_19_fa8b08
+	stmt_insertionSortRecursive_20_15cbd7 [label="arr[j + 1] = arr[j]" fillcolor=white shape=box style="rounded,filled"]
+	while_insertionSortRecursive_19_fa8b08 -> stmt_insertionSortRecursive_20_15cbd7
+	stmt_insertionSortRecursive_21_a1cb40 [label="j = j - 1" fillcolor=white shape=box style="rounded,filled"]
+	stmt_insertionSortRecursive_20_15cbd7 -> stmt_insertionSortRecursive_21_a1cb40
+	while_insertionSortRecursive_19_fa8b08 -> stmt_insertionSortRecursive_21_a1cb40 [label=Yes arrowhead=vee]
+	stmt_insertionSortRecursive_21_a1cb40 -> while_insertionSortRecursive_19_fa8b08 [label=loop arrowhead=vee style=dashed]
+	stmt_insertionSortRecursive_22_848aee [label="arr[j + 1] = last" fillcolor=white shape=box style="rounded,filled"]
+	while_insertionSortRecursive_19_fa8b08 -> stmt_insertionSortRecursive_22_848aee
+	end_insertionSortRecursive_f2b785 [label="End insertionSortRecursive()" fillcolor="#d0e8ff" shape=oval style=filled]
+	stmt_insertionSortRecursive_22_848aee -> end_insertionSortRecursive_f2b785 [arrowhead=normal]
+}

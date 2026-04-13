@@ -1,0 +1,33 @@
+digraph CombinedFlow {
+	concentrate=false nodesep=0.25 rankdir=TB ranksep=0.6 splines=ortho
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowhead=vee fontname=Helvetica fontsize=9]
+	start_main_9cb370 [label="Start main()" fillcolor="#d0e8ff" shape=oval style=filled]
+	stmt_main_48_a81d51 [label="n = 4" fillcolor=white shape=box style="rounded,filled"]
+	start_main_9cb370 -> stmt_main_48_a81d51
+	stmt_main_50_a2c68c [label="m = [[1, 0, 0, 0], [1, 1, 0, 1], [1, 1, 0, 0], [0, 1, 1, 1]]" fillcolor=white shape=box style="rounded,filled"]
+	stmt_main_48_a81d51 -> stmt_main_50_a2c68c
+	stmt_main_57_542b35 [label="obj = Solution()" fillcolor=white shape=box style="rounded,filled"]
+	stmt_main_50_a2c68c -> stmt_main_57_542b35
+	stmt_main_58_b08f71 [label="result = obj.find_path(m, n)" fillcolor=white shape=box style="rounded,filled"]
+	stmt_main_57_542b35 -> stmt_main_58_b08f71
+	if_main_60_d81ace [label="If: not result" fillcolor="#fff2f0" shape=diamond style=filled]
+	stmt_main_58_b08f71 -> if_main_60_d81ace
+	stmt_main_61_24dc72 [label="print(-1)" fillcolor=white shape=box style="rounded,filled"]
+	if_main_60_d81ace -> stmt_main_61_24dc72
+	if_main_60_d81ace -> stmt_main_61_24dc72 [label=Yes arrowhead=vee]
+	for_main_63_ff6ae5 [label="For path in result" fillcolor="#ecf9ff" shape=diamond style=filled]
+	if_main_60_d81ace -> for_main_63_ff6ae5
+	stmt_main_64_b89661 [label="print(path, end=' ')" fillcolor=white shape=box style="rounded,filled"]
+	for_main_63_ff6ae5 -> stmt_main_64_b89661
+	for_main_63_ff6ae5 -> stmt_main_64_b89661 [label=Iter arrowhead=vee]
+	stmt_main_64_b89661 -> for_main_63_ff6ae5 [label=loop arrowhead=vee style=dashed]
+	stmt_main_65_5fa404 [label="print()" fillcolor=white shape=box style="rounded,filled"]
+	for_main_63_ff6ae5 -> stmt_main_65_5fa404
+	if_main_60_d81ace -> stmt_main_65_5fa404 [label=No arrowhead=vee]
+	join_main_60_16aca9 [label="(join)" shape=circle]
+	stmt_main_61_24dc72 -> join_main_60_16aca9
+	stmt_main_65_5fa404 -> join_main_60_16aca9
+	end_main_68c870 [label="End main()" fillcolor="#d0e8ff" shape=oval style=filled]
+	join_main_60_16aca9 -> end_main_68c870 [arrowhead=normal]
+}
